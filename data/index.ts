@@ -8,7 +8,7 @@ export const navItems = [
 export const gridItems = [
   {
     id: 1,
-    title: "I prioritize client collaboration, fostering open communication ",
+    title: "5+ years in product teams across Berlin and the US",
     description: "",
     className: "lg:col-span-3 md:col-span-6 md:row-span-4 lg:min-h-[60vh]",
     imgClassName: "w-full h-full",
@@ -18,7 +18,7 @@ export const gridItems = [
   },
   {
     id: 2,
-    title: "I'm very flexible with time zone communications",
+    title: "Led frontend at TerraLoupe",
     description: "",
     className: "lg:col-span-2 md:col-span-3 md:row-span-2",
     imgClassName: "",
@@ -29,7 +29,7 @@ export const gridItems = [
   {
     id: 3,
     title: "My tech stack",
-    description: "I constantly try to improve",
+    description: "Building docmind in public",
     className: "lg:col-span-2 md:col-span-3 md:row-span-2",
     imgClassName: "",
     titleClassName: "justify-center",
@@ -37,19 +37,8 @@ export const gridItems = [
     spareImg: "",
   },
   {
-    id: 4,
-    title: "Tech enthusiast with a passion for development.",
-    description: "",
-    className: "lg:col-span-2 md:col-span-3 md:row-span-1",
-    imgClassName: "",
-    titleClassName: "justify-start",
-    img: "/grid.svg",
-    spareImg: "/b4.svg",
-  },
-
-  {
     id: 5,
-    title: "",
+    title: "Frontend depth, now going full-stack with AI",
     description: "",
     className: "md:col-span-3 md:row-span-2",
     imgClassName: "absolute right-0 bottom-0 md:w-96 w-60",
@@ -59,7 +48,7 @@ export const gridItems = [
   },
   {
     id: 6,
-    title: "Do you want to start a project together?",
+    title: "Open to Senior Frontend / Full-Stack roles",
     description: "",
     className: "lg:col-span-2 md:col-span-3 md:row-span-1",
     imgClassName: "",
@@ -79,28 +68,19 @@ export const projects: {
   tags?: string[];
   link?: string;
   status?: string;
+  anchor?: string;
   hidden?: boolean;
 }[] = [
   {
     id: 1,
-    title: "Now building: DocMind",
+    title: "docmind",
+    anchor: "docmind",
     des: "An AI assistant that helps internationals in Germany understand and answer official letters and contracts.",
     details:
       "docmind helps internationals in Germany make sense of German letters from the Finanzamt, landlords, health insurers (Krankenkasse) and employers. Upload a letter and docmind pulls out who sent it, what they want and the deadline (Frist). You can ask questions and get answers that cite the exact passage, and it drafts a German reply that you approve before anything is sent. 🚧 In active development, building in public.",
     img: "/docmind.svg",
     iconLists: [],
-    tags: [
-      "Next.js",
-      "TypeScript",
-      "Python",
-      "FastAPI",
-      "PostgreSQL + pgvector",
-      "Redis",
-      "LLM",
-      "RAG",
-      "AI Agents",
-      "AWS",
-    ],
+    tags: ["Next.js", "TypeScript", "LLM", "PostgreSQL"],
     status: "In development",
   },
   {
@@ -125,13 +105,14 @@ export const testimonials = [
     quote:
       "Zohaib Shahzad is a highly motivated and talented software engineer with a focus on UX and ReactJS. I've been working with him on a project for the past 2 years and it's been nothing but bliss to have him on the team. He has a good comprehension of complex requirements and great analytical skills. Furthermore, he works very independently. With his support, we've been able to create and launch an amazing product. He is also a very fun and likeable person. I can highly recommend him!",
     name: "Michael Thomas",
+    // TODO: replace with Michael's real job title and company
     title: "Visionary Architect",
   },
   {
     quote:
       "Zohaib is an exceptional frontend developer with outstanding skills in React, Vue.js, and JavaScript. Over 2 years, he demonstrated a deep understanding of frontend principles and played a key role in delivering high-quality projects. His eagerness to explore new technologies, especially in cloud computing, shows his commitment to growth. Zohaib is a valuable team player with a positive attitude and strong work ethic. I highly recommend him for any frontend or full stack development position.",
     name: "Adrian Hagerty",
-    title: "Frontend Developer Specialist",
+    title: "Engineering Team Lead at VoiceLine",
   },
 ];
 
@@ -181,10 +162,8 @@ export type WorkExperience = {
   workplace?: string;
   isCareerBreak?: boolean;
   desc?: string;
-  qualification?: string;
-  skills?: string[];
+  bullets?: string[];
   technologies?: string[];
-  project?: { name: string; desc: string };
   timeline?: {
     title: string;
     dates: string;
@@ -201,23 +180,20 @@ export const workExperience: WorkExperience[] = [
     title: "Career Break",
     dates: "Dec 2025 – Present",
     isCareerBreak: true,
-    desc: "I took a career break in December 2025 due to a family emergency. Following this period, I have been focusing on professional development and independent product development.",
-    project: {
-      name: "DocMind",
-      desc: "As part of my professional development, I am currently building DocMind, an independent project that allows me to apply and expand my full-stack engineering expertise through hands-on product development.",
-    },
+    desc: "Family emergency, then professional development. Building docmind, an AI assistant for German official letters.",
     thumbnail: "/exp2.svg",
   },
   {
     id: 2,
-    title: "Founding Full Stack Engineer",
+    title: "Founding Full-Stack Engineer",
     company: "Thea Care",
     employment: "Full-time",
     dates: "Sep 2025 – Nov 2025",
     duration: "3 months",
     location: "Berlin, Germany",
     workplace: "Hybrid",
-    desc: "Founding engineer working closely with the CEO and CTO to shape the product vision in the skincare domain.",
+    desc: "Founding engineer working closely with the CEO and CTO to shape the product vision in the skincare domain. Role ended when the company's funding application covering the position was not approved.",
+    bullets: ["TODO: 1–2 features I built"],
     technologies: ["Next.js", "Python", "AWS", "AWS CDK", "AWS Amplify", "PostHog"],
     thumbnail: "/exp3.svg",
   },
@@ -228,8 +204,7 @@ export const workExperience: WorkExperience[] = [
     duration: "7 months",
     location: "Berlin, Germany",
     isCareerBreak: true,
-    desc: "During my professional career break, I earned a diploma and obtained a license in Advanced Frontend Development from Code Institute. Additionally, I expanded my expertise in AWS Cloud services, including IAM, RDS, CloudWatch, S3, VPC, and EC2.",
-    qualification: "Diploma in Full Stack Software Development (Advanced Front End)",
+    desc: "Earned a Diploma in Full Stack Software Development (Advanced Front End) from Code Institute. Additionally, I expanded my expertise in AWS Cloud services, including IAM, RDS, CloudWatch, S3, VPC, and EC2.",
     thumbnail: "/exp2.svg",
   },
   {
@@ -241,7 +216,7 @@ export const workExperience: WorkExperience[] = [
     workplace: "Remote",
     timeline: [
       {
-        title: "Software Engineer II | Specializing in Cloud",
+        title: "Software Engineer II",
         dates: "Mar 2022 – Jan 2024",
         duration: "1 year 11 months",
         desc: "Developed user interfaces with Vue.js, Vuetify, and React, enhancing user experience. Worked with design and backend teams to translate concepts into functional solutions using HTML, CSS, and JavaScript (ES6). Optimized performance and resolved technical challenges to boost user satisfaction.",
@@ -250,6 +225,7 @@ export const workExperience: WorkExperience[] = [
         title: "Software Engineer",
         dates: "Jun 2020 – Mar 2022",
         duration: "1 year 10 months",
+        desc: "TODO: 1–2 lines on what I built",
       },
     ],
     thumbnail: "/exp1.svg",
@@ -263,7 +239,7 @@ export const workExperience: WorkExperience[] = [
     duration: "1 year 10 months",
     location: "Berlin, Germany",
     workplace: "Remote",
-    desc: "Led full-cycle frontend projects with React, covering design, implementation, and testing. Worked closely with design teams to integrate UI/UX elements, boosting user engagement and satisfaction. Ensured component reliability through thorough testing.",
+    desc: "Led the frontend of TerraLabel, a React application, across design, implementation and testing. Worked closely with design teams to integrate UI/UX elements, boosting user engagement and satisfaction. Ensured component reliability through thorough testing.",
     thumbnail: "/exp4.svg",
   },
   {
@@ -275,7 +251,6 @@ export const workExperience: WorkExperience[] = [
     duration: "2 years 1 month",
     location: "Pakistan",
     desc: "Served as a Lab Instructor in the Department of Software Engineering.",
-    skills: ["Computer Science", "Attention to Detail"],
     thumbnail: "/exp3.svg",
   },
 ];
@@ -283,11 +258,13 @@ export const workExperience: WorkExperience[] = [
 export const socialMedia = [
   {
     id: 1,
+    name: "GitHub",
     img: "/git.svg",
     url: "https://github.com/zohaibshahzadkhan"
   },
   {
     id: 3,
+    name: "LinkedIn",
     img: "/link.svg",
     url:"https://www.linkedin.com/in/zohaibshahzad00/"
   },

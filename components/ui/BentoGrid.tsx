@@ -4,7 +4,10 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { BackgroundGradientAnimation } from "@/components/ui/GradientBackground";
 import { GridGlobe } from "./GridGlobe";
-import Lottie from "react-lottie";
+import dynamic from "next/dynamic";
+
+// react-lottie touches `document` on import, so load it on the client only.
+const Lottie = dynamic(() => import("react-lottie"), { ssr: false });
 import animationData from "@/data/confetti.json";
 import MagicButton from "./MagicButton";
 import { IoCopyOutline } from "react-icons/io5";
@@ -48,16 +51,13 @@ export const BentoGridItem = ({
   id?: number;
 }) => {
   const stackList: string[] = [
-    "ReactJS",
-    "NextJS",
-    "VueJs",
+    "React",
+    "Next.js",
+    "Vue.js",
     "JavaScript",
-    "Typescript",
-    "Python",
-    "Django",
-    "RestAPI",
+    "TypeScript",
+    "REST APIs",
     "AWS",
-
   ];
 
   const [copied, setCopied] = useState(false);
@@ -94,7 +94,7 @@ export const BentoGridItem = ({
           {img && (
             <img
               src={img}
-              alt={img}
+              alt=""
               className={cn(imgClassName, "object-cover, object-center")}
             />
           )}
@@ -108,7 +108,7 @@ export const BentoGridItem = ({
           {spareImg && (
             <img
               src={spareImg}
-              alt={spareImg}
+              alt=""
               className={"object-cover object-center w-full h-full"}
             />
           )}
@@ -155,7 +155,12 @@ export const BentoGridItem = ({
                   copied ? "block" : "block"
                 }`}
               >
-                <Lottie options={defaultOptions} height={200} width={400} />
+                <Lottie
+                  options={defaultOptions}
+                  height={200}
+                  width={400}
+                  eventListeners={[]}
+                />
               </div>
               <MagicButton
                 title={copied ? "Email is Copied!" : "Copy my email address"}

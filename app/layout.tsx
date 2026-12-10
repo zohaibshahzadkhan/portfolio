@@ -5,9 +5,17 @@ import { ThemeProvider } from "@/app/theme-provider";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const siteDescription =
+  "Senior Frontend Engineer with 5+ years in product teams, now building full-stack AI products.";
+
 export const metadata: Metadata = {
   title: "Zohaib's Portfolio",
-  description: "Zohaib Portfolio",
+  description: siteDescription,
+  openGraph: {
+    title: "Zohaib's Portfolio",
+    description: siteDescription,
+    // TODO: add an Open Graph image (e.g. public/og.png, 1200x630) and reference it here
+  },
 };
 
 export default function RootLayout({

@@ -72,23 +72,15 @@ const ExperienceCard = ({ card }: { card: WorkExperience }) => (
       {card.desc && (
         <p className="text-start text-white-100 mt-3">{card.desc}</p>
       )}
-      {card.qualification && (
-        <p className="text-start text-white-100 mt-3">
-          <span className="font-semibold">Qualification: </span>
-          {card.qualification}
-        </p>
+      {card.bullets && (
+        <ul className="text-start text-white-100 mt-3 list-disc pl-5 space-y-1">
+          {card.bullets.map((bullet) => (
+            <li key={bullet}>{bullet}</li>
+          ))}
+        </ul>
       )}
-      {card.skills && <TagList label="Skills" items={card.skills} />}
       {card.technologies && (
         <TagList label="Technologies" items={card.technologies} />
-      )}
-      {card.project && (
-        <div className="mt-5 border-t border-slate-800 pt-4">
-          <h2 className="text-start text-base font-semibold text-purple">
-            Independent Project – {card.project.name}
-          </h2>
-          <p className="text-start text-white-100 mt-2">{card.project.desc}</p>
-        </div>
       )}
     </div>
   </div>

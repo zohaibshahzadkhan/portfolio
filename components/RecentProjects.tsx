@@ -16,6 +16,7 @@ const RecentProjects = () => {
           <div
             className="sm:h[41] h-[32rem] lg:min-h-[32.5rem]  flex items-center justify-center sm:w-[570px] w-[80vw]"
             key={item.id}
+            id={item.anchor}
           >
             <PinContainer
               title={`${item.title}`}
@@ -26,11 +27,11 @@ const RecentProjects = () => {
                   className="relative w-full h-full overflow-hidden lg:rounded-3xl"
                   style={{ backgroundColor: "#13162D" }}
                 >
-                  <img src="/bg.png" alt="bgimg" />
+                  <img src="/bg.png" alt="" />
                 </div>
                 <img
                   src={item.img}
-                  alt="cover"
+                  alt={`${item.title} project cover`}
                   className="z-10 absolute bottom-0"
                 />
               </div>
@@ -86,7 +87,7 @@ const RecentProjects = () => {
                         transform: `translateX(-${5 * index + 2}px)`,
                       }}
                     >
-                      <img src={icon} alt="icon5" className="p-2" />
+                      <img src={icon} alt="" className="p-2" />
                     </div>
                   ))}
                 </div>
