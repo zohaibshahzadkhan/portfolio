@@ -187,6 +187,8 @@ export function Globe({ globeConfig, data }: WorldProps) {
 
     globeRef.current
       .pointsData(data)
+      .pointLat((d) => (d as { startLat: number }).startLat * 1)
+      .pointLng((d) => (d as { startLng: number }).startLng * 1)
       .pointColor((e) => (e as { color: string }).color)
       .pointsMerge(true)
       .pointAltitude(0.0)
