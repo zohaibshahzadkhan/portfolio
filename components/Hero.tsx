@@ -1,8 +1,6 @@
 import React from "react";
 import { Spotlight } from "./ui/Spotlight";
 import { TextGenerateEffect } from "./ui/TextGenerateEffect";
-import MagicButton from "./ui/MagicButton";
-import { FaLocationArrow } from "react-icons/fa";
 
 const Hero = () => {
   return (
@@ -27,19 +25,13 @@ const Hero = () => {
         <div className="max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col items-center justify-center">
           <TextGenerateEffect
             className="text-center text-[40px] md:text-5xl lg:text-6xl"
-            words="Transforming User Experiences with Innovative Development"
+            words="Senior Frontend Engineer with 5+ years in product teams, now building full-stack AI products."
           />
           <p className="text-center md:tracking-wider mb-4 text-sm md:text-lg lg:text-2xl">
-            Hi, I&apos;m Zohaib, a Software Engineer from Berlin, passionate
-            about building elegant user experiences.
+            Hi, I&apos;m Zohaib from Berlin. I&apos;m building docmind, an AI
+            assistant that helps internationals understand and answer German
+            official letters.
           </p>
-          <a href="#projects">
-            <MagicButton
-              title="Show my work"
-              icon={<FaLocationArrow />}
-              position="right"
-            />
-          </a>
         </div>
       </div>
     </div>

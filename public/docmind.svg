@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="767" height="410" viewBox="0 0 767 410" role="img" aria-label="DocMind project cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0d24"/>
+      <stop offset="55%" stop-color="#1a1447"/>
+      <stop offset="100%" stop-color="#2b1f63"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0%" stop-color="#a684ff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#a684ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="doc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4eeff"/>
+      <stop offset="100%" stop-color="#cbacf9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="767" height="410" fill="url(#bg)"/>
+  <circle cx="383" cy="190" r="260" fill="url(#glow)"/>
+
+  <!-- faint grid -->
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 82H767M0 164H767M0 246H767M0 328H767"/>
+    <path d="M128 0V410M256 0V410M384 0V410M512 0V410M640 0V410"/>
+  </g>
+
+  <!-- stacked documents -->
+  <g transform="translate(383 205)">
+    <rect x="-150" y="-125" width="200" height="250" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#cbacf9" stroke-opacity="0.35" transform="rotate(-8)"/>
+    <rect x="-100" y="-125" width="200" height="250" rx="18" fill="#ffffff" fill-opacity="0.12" stroke="#cbacf9" stroke-opacity="0.5" transform="rotate(-3)"/>
+    <rect x="-50" y="-125" width="200" height="250" rx="18" fill="url(#doc)" transform="rotate(3)"/>
+    <g transform="rotate(3)" fill="#393BB2">
+      <rect x="-22" y="-82" width="110" height="10" rx="5" fill-opacity="0.85"/>
+      <rect x="-22" y="-58" width="150" height="7" rx="3.5" fill-opacity="0.45"/>
+      <rect x="-22" y="-42" width="130" height="7" rx="3.5" fill-opacity="0.45"/>
+      <rect x="-22" y="-26" width="150" height="7" rx="3.5" fill-opacity="0.45"/>
+      <rect x="-22" y="-10" width="90" height="7" rx="3.5" fill-opacity="0.45"/>
+      <rect x="-22" y="14" width="150" height="7" rx="3.5" fill-opacity="0.3"/>
+      <rect x="-22" y="30" width="120" height="7" rx="3.5" fill-opacity="0.3"/>
+    </g>
+    <!-- magnifier -->
+    <g transform="translate(70 40) rotate(3)">
+      <circle r="34" fill="#0b0d24" fill-opacity="0.6" stroke="#E2CBFF" stroke-width="8"/>
+      <line x1="24" y1="24" x2="58" y2="58" stroke="#E2CBFF" stroke-width="12" stroke-linecap="round"/>
+      <path d="M-14 -4 L-4 6 L14 -14" fill="none" stroke="#a684ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <text x="48" y="366" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#ffffff">DocMind</text>
+</svg>

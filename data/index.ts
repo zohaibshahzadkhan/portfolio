@@ -49,8 +49,8 @@ export const gridItems = [
 
   {
     id: 5,
-    title: "Currently diving into Next.js",
-    description: "I am expanding my frontend development skills and enhance my ability to build dynamic, high-performance web applications",
+    title: "",
+    description: "",
     className: "md:col-span-3 md:row-span-2",
     imgClassName: "absolute right-0 bottom-0 md:w-96 w-60",
     titleClassName: "justify-center md:justify-start lg:justify-center",
@@ -69,39 +69,49 @@ export const gridItems = [
   },
 ];
 
-export const projects = [
+export const projects: {
+  id: number;
+  title: string;
+  des: string;
+  details?: string;
+  img: string;
+  iconLists: string[];
+  tags?: string[];
+  link?: string;
+  status?: string;
+  hidden?: boolean;
+}[] = [
   {
     id: 1,
+    title: "Now building: DocMind",
+    des: "An AI assistant that helps internationals in Germany understand and answer official letters and contracts.",
+    details:
+      "docmind helps internationals in Germany make sense of German letters from the Finanzamt, landlords, health insurers (Krankenkasse) and employers. Upload a letter and docmind pulls out who sent it, what they want and the deadline (Frist). You can ask questions and get answers that cite the exact passage, and it drafts a German reply that you approve before anything is sent. 🚧 In active development, building in public.",
+    img: "/docmind.svg",
+    iconLists: [],
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "PostgreSQL + pgvector",
+      "Redis",
+      "LLM",
+      "RAG",
+      "AI Agents",
+      "AWS",
+    ],
+    status: "In development",
+  },
+  {
+    id: 2,
     title: "SocialVibe",
     des: "A dynamic social media app built with React, offering features for user interaction and content sharing.",
     img: "/socialvibe.png",
     iconLists: ["/re.svg", "/tail.svg", "/py.svg", "/django.svg", "/vite.svg","psql.svg", "cloudinary.svg"],
     link: "https://github.com/zohaibshahzadkhan/SocialVibe-React-App",
+    hidden: true,
   },
-  {
-    id: 2,
-    title: "ParrotHub",
-    des: "A versatile platform for community engagement and discussion, designed with modern web technologies.",
-    img: "/parrothub.png",
-    iconLists: ["/py.svg", "/django.svg", "psql.svg", "bootstrap.svg", "cloudinary.svg"],
-    link: "https://github.com/zohaibshahzadkhan/ParrotHub",
-  },
-  {
-    id: 3,
-    title: "The Music Academy",
-    des: "This app is built with Next.js and Aeternity UI, offers a comprehensive platform for a music academy. It features a courses section, detailed instructor info, a contact page, and student testimonials. Designed for a seamless user experience, it helps aspiring musicians explore, learn, and connect effortlessly.",
-    img: "/musicAcademy.png",
-    iconLists: ["/re.svg", "tail.svg", "next.svg"],
-    link: "https://github.com/zohaibshahzadkhan/The-Music-Academy-NextJS-",
-  },
-  {
-    id: 4,
-    title: "Nike Landing Page",
-    des: "Landing page for Nike built with Tailwind CSS and NextJS.",
-    img: "/nike.png",
-    iconLists: ["/re.svg", "tail.svg", "next.svg"],
-    link: "https://github.com/zohaibshahzadkhan/Nike-Landing-Page-TailwindCss",
-  }
 ];
 
 export const testimonials = [
@@ -160,35 +170,114 @@ export const companies = [
   },
 ];
 
-export const workExperience = [
+export type WorkExperience = {
+  id: number;
+  title: string;
+  company?: string;
+  employment?: string;
+  dates: string;
+  duration?: string;
+  location?: string;
+  workplace?: string;
+  isCareerBreak?: boolean;
+  desc?: string;
+  qualification?: string;
+  skills?: string[];
+  technologies?: string[];
+  project?: { name: string; desc: string };
+  timeline?: {
+    title: string;
+    dates: string;
+    duration?: string;
+    desc?: string;
+  }[];
+  thumbnail: string;
+};
+
+// Reverse chronological order.
+export const workExperience: WorkExperience[] = [
   {
     id: 1,
-    title: "Software Engineer II - Edge Case Research",
-    desc: "Developed user interfaces with Vue.js, Vuetify, and React, enhancing user experience. Worked with design and backend teams to translate concepts into functional solutions using HTML, CSS, and JavaScript (ES6). Optimized performance and resolved technical challenges to boost user satisfaction.",
-    className: "md:col-span-2",
-    thumbnail: "/exp1.svg",
+    title: "Career Break",
+    dates: "Dec 2025 – Present",
+    isCareerBreak: true,
+    desc: "I took a career break in December 2025 due to a family emergency. Following this period, I have been focusing on professional development and independent product development.",
+    project: {
+      name: "DocMind",
+      desc: "As part of my professional development, I am currently building DocMind, an independent project that allows me to apply and expand my full-stack engineering expertise through hands-on product development.",
+    },
+    thumbnail: "/exp2.svg",
   },
-  // {
-  //   id: 2,
-  //   title: "Professional Development",
-  //   desc: "During my career break, I earned a diploma and obtained a license in Advanced Frontend Development from Code Institute. Expanded expertise in AWS Cloud services, including IAM, RDS, CloudWatch, S3, VPC, and EC2.",
-  //   className: "md:col-span-2", // change to md:col-span-2
-  //   thumbnail: "/exp2.svg",
-  // },
+  {
+    id: 2,
+    title: "Founding Full Stack Engineer",
+    company: "Thea Care",
+    employment: "Full-time",
+    dates: "Sep 2025 – Nov 2025",
+    duration: "3 months",
+    location: "Berlin, Germany",
+    workplace: "Hybrid",
+    desc: "Founding engineer working closely with the CEO and CTO to shape the product vision in the skincare domain.",
+    technologies: ["Next.js", "Python", "AWS", "AWS CDK", "AWS Amplify", "PostHog"],
+    thumbnail: "/exp3.svg",
+  },
   {
     id: 3,
-    title: "Software Engineer - TerraLoupe",
+    title: "Career Break – Professional Development",
+    dates: "Feb 2024 – Aug 2024",
+    duration: "7 months",
+    location: "Berlin, Germany",
+    isCareerBreak: true,
+    desc: "During my professional career break, I earned a diploma and obtained a license in Advanced Frontend Development from Code Institute. Additionally, I expanded my expertise in AWS Cloud services, including IAM, RDS, CloudWatch, S3, VPC, and EC2.",
+    qualification: "Diploma in Full Stack Software Development (Advanced Front End)",
+    thumbnail: "/exp2.svg",
+  },
+  {
+    id: 4,
+    title: "Edge Case Research",
+    employment: "Full-time",
+    dates: "Jun 2020 – Jan 2024",
+    location: "Berlin, Germany",
+    workplace: "Remote",
+    timeline: [
+      {
+        title: "Software Engineer II | Specializing in Cloud",
+        dates: "Mar 2022 – Jan 2024",
+        duration: "1 year 11 months",
+        desc: "Developed user interfaces with Vue.js, Vuetify, and React, enhancing user experience. Worked with design and backend teams to translate concepts into functional solutions using HTML, CSS, and JavaScript (ES6). Optimized performance and resolved technical challenges to boost user satisfaction.",
+      },
+      {
+        title: "Software Engineer",
+        dates: "Jun 2020 – Mar 2022",
+        duration: "1 year 10 months",
+      },
+    ],
+    thumbnail: "/exp1.svg",
+  },
+  {
+    id: 6,
+    title: "Software Engineer",
+    company: "TerraLoupe",
+    employment: "Full-time",
+    dates: "Sep 2018 – Jun 2020",
+    duration: "1 year 10 months",
+    location: "Berlin, Germany",
+    workplace: "Remote",
     desc: "Led full-cycle frontend projects with React, covering design, implementation, and testing. Worked closely with design teams to integrate UI/UX elements, boosting user engagement and satisfaction. Ensured component reliability through thorough testing.",
-    className: "md:col-span-2", // change to md:col-span-2
     thumbnail: "/exp4.svg",
   },
-  // {
-  //   id: 4,
-  //   title: "Lead Frontend Developer",
-  //   desc: "Developed and maintained user-facing features using modern frontend technologies.",
-  //   className: "md:col-span-2",
-  //   thumbnail: "/exp3.svg",
-  // },
+  {
+    id: 7,
+    title: "Lab Engineer",
+    company: "Bahria University",
+    employment: "Full-time",
+    dates: "Aug 2016 – Aug 2018",
+    duration: "2 years 1 month",
+    location: "Pakistan",
+    desc: "Served as a Lab Instructor in the Department of Software Engineering.",
+    skills: ["Computer Science", "Attention to Detail"],
+    thumbnail: "/exp3.svg",
+  },
 ];
 
 export const socialMedia = [

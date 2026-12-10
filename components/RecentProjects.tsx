@@ -8,19 +8,18 @@ const RecentProjects = () => {
   return (
     <div className="py-20" id="projects">
       <h1 className="heading">
-        A small selection of{" "}
-        <span className="text-purple">recent projects</span>
+        What I&apos;m <span className="text-purple">building now</span>
       </h1>
 
-      <div className="flex flex-wrap items-center justify-center p-4 gap-x-24 gap-y-8 mt-10">
-        {projects.map((item) => (
+      <div className="flex flex-wrap items-center justify-center p-4 gap-x-24 gap-y-8 mt-20">
+        {projects.filter((item) => !item.hidden).map((item) => (
           <div
             className="sm:h[41] h-[32rem] lg:min-h-[32.5rem]  flex items-center justify-center sm:w-[570px] w-[80vw]"
             key={item.id}
           >
             <PinContainer
               title={`${item.title}`}
-              href={`${item.link}`}
+              href={item.link ?? "#projects"}
             >
               <div className="relative flex items-center justify-center sm:w-[570px] w-[80vw] sm:h[40vh] overflow-hidden h-[30vh] mb-10">
                 <div
@@ -36,6 +35,12 @@ const RecentProjects = () => {
                 />
               </div>
 
+              {item.status && (
+                <span className="inline-block mb-2 rounded-full border border-purple/40 bg-purple/10 px-3 py-0.5 text-xs font-semibold text-purple">
+                  {item.status}
+                </span>
+              )}
+
               <h1 className="font-bold lg:text-2xl md:text-xl text-base line-clamp-1">
                 {item.title}
               </h1>
@@ -50,7 +55,28 @@ const RecentProjects = () => {
                 {item.des}
               </p>
 
+              {item.details && (
+                <p
+                  className="lg:text-base font-light text-sm line-clamp-4"
+                  style={{ color: "#BEC1DD" }}
+                >
+                  {item.details}
+                </p>
+              )}
+
               <div className="flex items-center justify-between mt-7 mb-3">
+                {item.tags ? (
+                  <ul className="flex flex-wrap gap-2" aria-label="Technologies">
+                    {item.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        className="text-xs border border-white/[.2] rounded-full px-2 py-0.5"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
                 <div className="flex items-center">
                   {item.iconLists.map((icon, index) => (
                     <div
@@ -64,13 +90,16 @@ const RecentProjects = () => {
                     </div>
                   ))}
                 </div>
+                )}
 
-                <div className="flex justify-center items-center" onClick={() => window.open(item.link, '_blank')}>
-                  <p className="flex lg:text-xl md:text-xs text-sm text-purple">
-                    View Project on GitHub
-                  </p>
-                  <FaLocationArrow className="ms-3" color="#CBACF9" />
-                </div>
+                {item.link && (
+                  <div className="flex justify-center items-center" onClick={() => window.open(item.link, '_blank')}>
+                    <p className="flex lg:text-xl md:text-xs text-sm text-purple">
+                      View Project on GitHub
+                    </p>
+                    <FaLocationArrow className="ms-3" color="#CBACF9" />
+                  </div>
+                )}
               </div>
             </PinContainer>
           </div>
