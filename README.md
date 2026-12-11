@@ -5,10 +5,6 @@ This is my personal portfolio website, showcasing my skills, projects, and exper
 
 Visit my [Portfolio](https://my-portfolio-iota-ten-10.vercel.app/) 
 
-![Portfolio Preview](./public/readme/porfolio.png)
-
-
-
 ## ✨ Features
 
 - **Responsive Design**: Mobile-friendly design for a seamless experience on all devices.
