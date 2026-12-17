@@ -21,7 +21,7 @@ Work through Stage 0 of `docs/accessibility-learning-plan.md` (setup and baselin
 
 ## Open issues
 - **TBT rose** from a median of 250 ms to 450 ms. Cause unknown. Not yet checked: whether the runs were done in Incognito with extensions off.
-- **Hero stagger changed to `0.02`** (`components/ui/TextGenerateEffect.tsx`), on the user's decision. This supersedes the earlier decision to keep `0.2`. The reason is not yet recorded. It is not known whether the image-build measurements above were taken with `0.02` or `0.2`, so the user should confirm this before the numbers are compared.
+- **Hero stagger changed to `0.02`** (`components/ui/TextGenerateEffect.tsx`), on the user's decision. This supersedes the earlier decision to keep `0.2`. The reason is to reduce LCP. The image-build measurements above were taken with `0.02`, so they include this change. No re-run is needed for it.
 - LCP (8.5 s) is still above the 4 s "poor" line. The Hero text animation sets part of that floor, and the user chose to keep it.
 - Lighthouse "Reduce unused JavaScript" (243 KiB). Framer Motion is the likely source. Options are being discussed, not decided.
 - Unused large images in `public/` (`parrothub.png` 1.3 MB, `nike.png`, `musicAcademy.png`, `readme/porfolio.png`, `jsm-logo.png`, `client.jpg`). Not referenced in code. Deletion needs the user's confirmation.
