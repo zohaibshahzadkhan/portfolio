@@ -235,7 +235,8 @@ Record decisions here as you make them.
 | Date | Decision | Reason |
 |---|---|---|
 | 2026-12-15 | Lighthouse and accessibility targets set to ≥ 85 (Performance, Accessibility, Best Practices, SEO), replacing ≥ 90 in `CLAUDE.md` | Agreed as the baseline target for this exercise, so the before-and-after comparison uses one bar. |
-| 2026-12-16 | Keep the Hero text animation as it is (`stagger(0.2)` in `components/ui/TextGenerateEffect.tsx`). Mobile LCP is therefore bounded by the animation (about 3 s after the animation starts, plus any delay before JavaScript starts it). | The user chose to keep the design. The remaining mobile LCP gap is accepted as a known trade-off; other improvements focus on work that delays the animation from starting. |
+| 2026-12-16 | Keep the Hero text animation as it is (`stagger(0.2)` in `components/ui/TextGenerateEffect.tsx`). Mobile LCP is therefore bounded by the animation (about 3 s after the animation starts, plus any delay before JavaScript starts it). **Superseded by the 2026-12-17 row below.** | The user chose to keep the design at that time. The remaining mobile LCP gap was accepted as a known trade-off; other improvements focus on work that delays the animation from starting. |
+| 2026-12-17 | Change the Hero text stagger from `0.2` to `0.02` in `components/ui/TextGenerateEffect.tsx`. The user made this change on purpose. | Reason not recorded yet; the user to add it. Effect on Hero timing and on the LCP and TBT measurements is not yet measured. |
 | 2026-12-16 | Render `GridGlobe` only when it is near the viewport: `IntersectionObserver` in `components/ui/GridGlobe.tsx` (globe code loads on scroll, not on page load). | The globe's JavaScript was competing with the Hero text animation on the main thread, which delayed the LCP element (`span.text-purple.opacity-0`). Measured effect below. |
 | | Footer year: _to be decided in Stage 4_ | |
 
