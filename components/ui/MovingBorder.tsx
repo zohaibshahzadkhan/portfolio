@@ -7,7 +7,7 @@ import {
   useMotionValue,
   useTransform,
 } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 export function Button({
@@ -85,8 +85,28 @@ export const MovingBorder = ({
 }) => {
   const pathRef = useRef<any>(null);
   const progress = useMotionValue<number>(0);
+  // false until IntersectionObserver says the border is on screen
+  const isVisibleRef = useRef(false);
+
+  // Watch the border; update the flag, not state, so nothing re-renders
+  useEffect(() => {
+    const element = pathRef.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisibleRef.current = entry.isIntersecting;
+    });
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   useAnimationFrame((time) => {
+    // Off-screen: skip the path measurement work entirely
+    if (!isVisibleRef.current) return;
+
     const length = pathRef.current?.getTotalLength();
     if (length) {
       const pxPerMillisecond = length / duration;
