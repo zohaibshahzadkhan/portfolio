@@ -94,12 +94,17 @@ const RecentProjects = () => {
                 )}
 
                 {item.link && (
-                  <div className="flex justify-center items-center" onClick={() => window.open(item.link, '_blank')}>
-                    <p className="flex lg:text-xl md:text-xs text-sm text-purple">
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex justify-center items-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple"
+                  >
+                    <span className="flex lg:text-xl md:text-xs text-sm text-purple">
                       View Project on GitHub
-                    </p>
-                    <FaLocationArrow className="ms-3" color="#CBACF9" />
-                  </div>
+                    </span>
+                    <FaLocationArrow className="ms-3" color="#CBACF9" aria-hidden="true" />
+                  </a>
                 )}
               </div>
             </PinContainer>
