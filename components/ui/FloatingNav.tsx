@@ -44,6 +44,9 @@ export const FloatingNav = ({
     <AnimatePresence mode="wait">
       <motion.nav
         aria-label="Main navigation"
+        // inert: when the nav is hidden, its links cannot take Tab focus
+        // and screen readers skip them.
+        inert={!visible}
         initial={{
           opacity: 1,
           y: -100,
