@@ -7,8 +7,9 @@ import * as Sentry from "@sentry/nextjs";
 Sentry.init({
   dsn: "https://9e91ed6d31c80af8e8781f4b7b00e7e7@o4507843103817728.ingest.de.sentry.io/4507843130359888",
 
-  // Adjust this value in production, or use tracesSampler for greater control
-  tracesSampleRate: 1,
+  // Record every trace while developing, but only 10% of visits in production
+  // to keep the work Sentry does on visitors' phones small.
+  tracesSampleRate: process.env.NODE_ENV === "development" ? 1.0 : 0.1,
 
   // Setting this option to true will print useful information to the console while you're setting up Sentry.
   debug: false,
