@@ -2,6 +2,7 @@ import { FaLocationArrow } from "react-icons/fa6";
 
 import { socialMedia } from "@/data";
 import MagicButton from "./ui/MagicButton";
+import CopyrightYear from "./CopyrightYear";
 
 const Footer = () => {
   return (
@@ -21,7 +22,7 @@ const Footer = () => {
       </div>
       <div className="flex mt-16 md:flex-row flex-col justify-between items-center">
         <p className="md:text-base text-sm mb-3 md:font-normal font-light">
-          Copyright © {new Date().getFullYear()} Zohaib Shahzad
+          Copyright © <CopyrightYear /> Zohaib Shahzad
         </p>
 
         <div className="flex items-center md:gap-3 gap-6">
