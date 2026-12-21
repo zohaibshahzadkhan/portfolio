@@ -31,7 +31,7 @@ const RecentProjects = () => {
                 </div>
                 <img
                   src={item.img}
-                  alt={`${item.title} project cover`}
+                  alt=""
                   className="z-10 absolute bottom-0"
                 />
               </div>
