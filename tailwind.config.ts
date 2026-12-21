@@ -100,6 +100,14 @@ const config = {
             transform: "translate(-50%,-40%) scale(1)",
           },
         },
+        "word-fade": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+        "word-fade-blur": {
+          "0%": { opacity: "0", filter: "blur(10px)" },
+          "100%": { opacity: "1", filter: "blur(0px)" },
+        },
         shimmer: {
           from: {
             backgroundPosition: "0 0",
@@ -151,6 +159,8 @@ const config = {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         spotlight: "spotlight 2s ease .75s 1 forwards",
+        "word-fade": "word-fade 0.5s ease both",
+        "word-fade-blur": "word-fade-blur 0.5s ease both",
         shimmer: "shimmer 2s linear infinite",
         first: "moveVertical 30s ease infinite",
         second: "moveInCircle 20s reverse infinite",

@@ -1,8 +1,7 @@
-"use client";
-import { useEffect } from "react";
-import { motion, stagger, useAnimate } from "framer-motion";
 import { cn } from "@/lib/utils";
 
+// The fade-in runs in CSS (see tailwind.config.ts), so the words animate
+// without waiting for JavaScript to download and run.
 export const TextGenerateEffect = ({
   words,
   className,
@@ -14,49 +13,31 @@ export const TextGenerateEffect = ({
   filter?: boolean;
   duration?: number;
 }) => {
-  const [scope, animate] = useAnimate();
-  let wordsArray = words.split(" ");
-  useEffect(() => {
-    animate(
-      "span",
-      {
-        opacity: 1,
-        filter: filter ? "blur(0px)" : "none",
-      },
-      {
-        duration: duration ? duration : 1,
-        delay: stagger(0.02),
-      }
-    );
-  }, [scope.current]);
-
-  const renderWords = () => {
-    return (
-      <motion.div ref={scope}>
-        {wordsArray.map((word, idx) => {
-          return (
-            <motion.span
-              key={word + idx}
-              className={`${
-                idx > 3 ? "text-purple" : "dark:text-white text-black"
-              } opacity-0`}
-              style={{
-                filter: filter ? "blur(10px)" : "none",
-              }}
-            >
-              {word}{" "}
-            </motion.span>
-          );
-        })}
-      </motion.div>
-    );
-  };
+  const wordsArray = words.split(" ");
 
   return (
     <div className={cn("font-bold", className)}>
       <div className="my-4">
         <div className=" dark:text-white text-black  leading-snug tracking-wide">
-          {renderWords()}
+          <div>
+            {wordsArray.map((word, idx) => {
+              return (
+                <span
+                  key={word + idx}
+                  className={`${
+                    idx > 3 ? "text-purple" : "dark:text-white text-black"
+                  } ${filter ? "animate-word-fade-blur" : "animate-word-fade"}`}
+                  style={{
+                    // Each word starts a little after the one before it.
+                    animationDelay: `${idx * 0.02}s`,
+                    animationDuration: `${duration}s`,
+                  }}
+                >
+                  {word}{" "}
+                </span>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>

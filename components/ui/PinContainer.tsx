@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 import { cn } from "@/lib/utils";
@@ -66,9 +66,28 @@ export const PinPerspective = ({
   title?: string;
   href?: string;
 }) => {
+  const pinRef = useRef<HTMLDivElement>(null);
+  // false until IntersectionObserver says the card is on screen
+  const [isOnScreen, setIsOnScreen] = useState(false);
+
+  // Watch the card: only run its looping animations while it is visible
+  useEffect(() => {
+    const element = pinRef.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsOnScreen(entry.isIntersecting);
+    });
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     // change w-96 to w-full
-    <motion.div className="pointer-events-none w-full h-80 flex items-center justify-center opacity-0 group-hover/pin:opacity-100 group-focus-within/pin:opacity-100 z-[60] transition duration-500">
+    <motion.div ref={pinRef} className="pointer-events-none w-full h-80 flex items-center justify-center opacity-0 group-hover/pin:opacity-100 group-focus-within/pin:opacity-100 z-[60] transition duration-500">
       <div className=" w-full h-full -mt-7 flex-none  inset-0">
         <div className="absolute top-0 inset-x-0  flex justify-center">
           <a
@@ -99,12 +118,12 @@ export const PinPerspective = ({
                 x: "-50%",
                 y: "-50%",
               }}
-              animate={{
+              animate={isOnScreen ? {
                 opacity: [0, 1, 0.5, 0],
                 scale: 1,
 
                 z: 0,
-              }}
+              } : false}
               transition={{
                 duration: 6,
                 repeat: Infinity,
@@ -119,12 +138,12 @@ export const PinPerspective = ({
                 x: "-50%",
                 y: "-50%",
               }}
-              animate={{
+              animate={isOnScreen ? {
                 opacity: [0, 1, 0.5, 0],
                 scale: 1,
 
                 z: 0,
-              }}
+              } : false}
               transition={{
                 duration: 6,
                 repeat: Infinity,
@@ -139,12 +158,12 @@ export const PinPerspective = ({
                 x: "-50%",
                 y: "-50%",
               }}
-              animate={{
+              animate={isOnScreen ? {
                 opacity: [0, 1, 0.5, 0],
                 scale: 1,
 
                 z: 0,
-              }}
+              } : false}
               transition={{
                 duration: 6,
                 repeat: Infinity,
