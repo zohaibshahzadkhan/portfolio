@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/app/theme-provider";
+import { siteUrl } from "@/data";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -9,12 +10,13 @@ const siteDescription =
   "Senior Frontend Engineer with 5+ years in product teams, now building full-stack AI products.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Zohaib's Portfolio",
   description: siteDescription,
   openGraph: {
     title: "Zohaib's Portfolio",
     description: siteDescription,
-    // TODO: add an Open Graph image (e.g. public/og.png, 1200x630) and reference it here
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
 };
 

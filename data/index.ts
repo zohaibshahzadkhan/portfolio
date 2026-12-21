@@ -1,3 +1,6 @@
+// The live site address. Used for absolute links such as the Open Graph image.
+export const siteUrl = "https://my-portfolio-iota-ten-10.vercel.app";
+
 export const navItems = [
   { name: "About", link: "#about" },
   { name: "Projects", link: "#projects" },
