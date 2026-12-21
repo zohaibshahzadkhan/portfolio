@@ -35,7 +35,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <img src={info.img} alt={info.name} width={20} height={20} />
+                <img src={info.img} alt={`${info.name} profile`} width={20} height={20} />
               </a>
             </div>
           ))}

@@ -8,7 +8,6 @@ import dynamic from "next/dynamic";
 
 // react-lottie touches `document` on import, so load it on the client only.
 const Lottie = dynamic(() => import("react-lottie"), { ssr: false });
-import animationData from "@/data/confetti.json";
 import MagicButton from "./MagicButton";
 import { IoCopyOutline } from "react-icons/io5";
 
@@ -61,6 +60,8 @@ export const BentoGridItem = ({
   ];
 
   const [copied, setCopied] = useState(false);
+  // The confetti data is null until the visitor clicks copy
+  const [animationData, setAnimationData] = useState<object | null>(null);
 
   const defaultOptions = {
     loop: copied,
@@ -75,6 +76,10 @@ export const BentoGridItem = ({
     const text = "zohaibshahzad16@gmail.com";
     navigator.clipboard.writeText(text);
     setCopied(true);
+    // Download the confetti file only now, when it is first needed
+    import("@/data/confetti.json").then((module) => {
+      setAnimationData(module.default);
+    });
   };
 
   return (
@@ -95,7 +100,9 @@ export const BentoGridItem = ({
             <img
               src={img}
               alt=""
-              className={cn(imgClassName, "object-cover, object-center")}
+              width={id === 1 ? 800 : undefined}
+              height={id === 1 ? 450 : undefined}
+              className={cn(imgClassName, "object-cover object-center")}
             />
           )}
         </div>
@@ -150,18 +157,20 @@ export const BentoGridItem = ({
           )}
           {id === 6 && (
             <div className="mt-5 relative">
-              <div
-                className={`absolute -bottom-5 right-0 ${
-                  copied ? "block" : "block"
-                }`}
-              >
-                <Lottie
-                  options={defaultOptions}
-                  height={200}
-                  width={400}
-                  eventListeners={[]}
-                />
-              </div>
+              {animationData && (
+                <div
+                  className={`absolute -bottom-5 right-0 ${
+                    copied ? "block" : "block"
+                  }`}
+                >
+                  <Lottie
+                    options={defaultOptions}
+                    height={200}
+                    width={400}
+                    eventListeners={[]}
+                  />
+                </div>
+              )}
               <MagicButton
                 title={copied ? "Email is Copied!" : "Copy my email address"}
                 icon={<IoCopyOutline />}
