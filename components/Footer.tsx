@@ -12,13 +12,13 @@ const Footer = () => {
           Hiring for a frontend or AI product team?{" "}
           <span className="text-purple">Let&apos;s talk.</span>
         </h1>
-        <a href="mailto:zohaibshahzad16@gmail.com" className="block mt-8 md:mt-0">
-          <MagicButton
-            title="Let's get in touch"
-            icon={<FaLocationArrow />}
-            position="right"
-          />
-        </a>
+        <MagicButton
+          href="mailto:zohaibshahzad16@gmail.com"
+          className="mt-8 md:mt-0"
+          title="Let's get in touch"
+          icon={<FaLocationArrow />}
+          position="right"
+        />
       </div>
       <div className="flex mt-16 md:flex-row flex-col justify-between items-center">
         <p className="md:text-base text-sm mb-3 md:font-normal font-light">

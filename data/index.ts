@@ -78,6 +78,8 @@ export const projects: {
     id: 1,
     title: "docmind",
     anchor: "docmind",
+    // Placeholder: replace with the real repo URL when it exists.
+    link: "https://github.com/zohaibshahzadkhan/docmind",
     des: "An AI assistant that helps internationals in Germany understand and answer official letters and contracts.",
     details:
       "docmind helps internationals in Germany make sense of German letters from the Finanzamt, landlords, health insurers (Krankenkasse) and employers. Upload a letter and docmind pulls out who sent it, what they want and the deadline (Frist). You can ask questions and get answers that cite the exact passage, and it drafts a German reply that you approve before anything is sent. 🚧 In active development, building in public.",

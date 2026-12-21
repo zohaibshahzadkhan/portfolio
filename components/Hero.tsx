@@ -38,29 +38,27 @@ const Hero = () => {
             official letters.
           </p>
           <div className="flex flex-col sm:flex-row items-center gap-4 mt-4">
-            <a href="#docmind">
-              <MagicButton
-                title="View docmind"
-                icon={<FaLocationArrow />}
-                position="right"
-              />
-            </a>
+            <MagicButton
+              href="#docmind"
+              title="View docmind"
+              icon={<FaLocationArrow />}
+              position="right"
+            />
             {SHOW_DOWNLOAD_CV && (
-              <a href="/Zohaib-Shahzad-CV.pdf" download>
-                <MagicButton
-                  title="Download CV"
-                  icon={<FaDownload />}
-                  position="right"
-                />
-              </a>
-            )}
-            <a href="#contact">
               <MagicButton
-                title="Contact"
-                icon={<FaLocationArrow />}
+                href="/Zohaib-Shahzad-CV.pdf"
+                download
+                title="Download CV"
+                icon={<FaDownload />}
                 position="right"
               />
-            </a>
+            )}
+            <MagicButton
+              href="#contact"
+              title="Contact"
+              icon={<FaLocationArrow />}
+              position="right"
+            />
           </div>
         </div>
       </div>
