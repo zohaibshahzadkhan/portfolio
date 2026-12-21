@@ -55,7 +55,7 @@ const Hero = () => {
             )}
             <MagicButton
               href="#contact"
-              title="Contact"
+              title="Go to contact section"
               icon={<FaLocationArrow />}
               position="right"
             />
