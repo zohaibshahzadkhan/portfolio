@@ -22,12 +22,11 @@ const Hero = () => {
         <div className="max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col items-center justify-center">
           <TextGenerateEffect
             className="text-center text-[40px] md:text-5xl lg:text-6xl"
-            words="Senior Frontend Engineer with 5+ years in product teams, now building full-stack AI products."
+            words="Frontend / Full-Stack Engineer with 5+ years in product teams, now building docmind, an AI assistant for German letters."
           />
           <p className="text-center md:tracking-wider mb-4 text-sm md:text-lg lg:text-2xl">
-            Hi, I&apos;m Zohaib from Berlin. I&apos;m building docmind, an AI
-            assistant that helps internationals understand and answer German
-            official letters.
+            Hi, I&apos;m Zohaib from Berlin. I build product UIs in React,
+            Next.js and Vue.js.
           </p>
           <div className="flex flex-col sm:flex-row items-center gap-4 mt-4">
             <MagicButton
