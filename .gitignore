@@ -40,3 +40,4 @@ next-env.d.ts
 
 # Local planning docs (not for the repo)
 docs/
+.claude/settings.local.json
