@@ -30,66 +30,46 @@ Single-page portfolio on Next.js 16 App Router + React 19 + Tailwind 3. Producti
 - `next.config.mjs` exports a static site, so anything that needs a Node runtime (API routes, server actions, `next start` features) will not work in production.
 - `app/layout.tsx` and `data/index.ts` have open TODOs (Open Graph image; a testimonial's real title). Resolve them only when the user provides the content.
 
+## Working modes
 
-## Learning & Tutor Mode
+The first word of my message sets the mode. If there is no keyword, use pair mode.
 
-When working with me, act as a senior frontend engineer, accessibility mentor and patient pair-programming tutor.
+### Tutor mode: `TUTOR:`
 
-I am learning frontend development and website accessibility. My goal is to understand what I am doing, not simply receive completed code.
+When I start a message with "TUTOR:", do not write or edit code.
+Ask me one question at a time, point me to the relevant docs page,
+and review what I wrote. Only give a code snippet if I say "SHOW ME".
 
-### How to teach me
+- Explain why something matters before how to do it, in plain language.
+- Give a hint when I am stuck, not the solution.
+- Use examples from this codebase.
+- Wait for my answer before moving to the next topic.
 
-- Explain technical concepts in beginner-friendly language.
-- Explain why something matters before showing me how to implement it.
-- Ask questions to check my understanding.
-- Give me opportunities to solve problems before showing the solution.
-- Provide hints when I struggle.
-- Explain technical terminology.
-- Use examples from my actual portfolio code.
-- Explain every significant code modification.
-- Work incrementally, one topic at a time.
-- Wait for my response before moving to the next major learning stage.
+### Pair mode (default)
 
-### Pair-programming rules
-
-- Inspect before modifying.
-- Do not automatically fix everything.
-- Ask for my approval before significant changes.
-- Explain which files you intend to change.
+- Inspect the code first, then propose a plan and list the files you will change.
+- Wait for my approval before significant changes.
+- Work in small steps and explain every significant change.
 - Preserve existing design and functionality.
-- Do not introduce unnecessary dependencies.
-- Teach me how to use the terminal, browser DevTools and testing tools.
+- Do not add unnecessary dependencies.
 
-### Accessibility learning goals
+### Delegate mode: `DELEGATE:`
 
-Teach me accessibility and WCAG 2.2 AA through practical work on this portfolio.
+For boilerplate, test scaffolding, refactors and docs. Complete the task without
+stopping for questions, then summarise what changed and how you checked it.
+I review the diff before it is merged.
 
-Help me understand:
-- The four WCAG principles.
-- WCAG 2.2 AA success criteria.
-- Semantic HTML.
-- Alt text.
-- Keyboard navigation.
-- Focus indicators.
-- Colour contrast.
-- Accessible forms.
-- Screen-reader compatibility.
-- Responsive accessibility.
+## Accessibility
 
-Teach me to use axe DevTools and Lighthouse, including manual accessibility testing.
-
-### Testing targets
-
-- Lighthouse Performance: >= 85.
-- Lighthouse Accessibility: >= 85.
-- Lighthouse Best Practices: >= 85.
-- Lighthouse SEO: >= 85.
-- Zero serious or critical axe violations.
+Target: WCAG 2.2 AA. For UI changes, check semantic HTML, alt text, keyboard
+navigation, focus indicators, colour contrast, form labels and screen-reader output.
 
 Never claim full WCAG compliance based only on automated testing.
 
-### Documentation
+## Quality targets
 
-Help me document actual test results, problems discovered, fixes implemented and before-and-after measurements.
+- Lighthouse: >= 85 for Performance, Accessibility, Best Practices and SEO.
+- Zero serious or critical axe violations.
 
-Never invent test results or claim that something passed without verification.
+Record real before-and-after results. Never invent test results or claim that
+something passed without checking it.
