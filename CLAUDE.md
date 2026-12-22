@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run build` — static export to `out/` (`output: 'export'` in next.config.mjs)
 - `npm run start` — serves a production build (not used for the static export)
 - `npx tsc --noEmit` — typecheck. Use this before finishing work: `next.config.mjs` sets `typescript.ignoreBuildErrors: true`, so `next build` will not catch type errors.
-- `npm run lint` is broken: Next 16 removed `next lint`, so it fails with "Invalid project directory". Don't rely on it; `.eslintrc.json` (extends `next/core-web-vitals`) is only used by editors.
+- `npm run lint` — ESLint 9 with the Next.js rules (`eslint.config.mjs`). Must finish with 0 errors. Known warnings come from older animation components.
 - No test framework is configured; there are no tests to run.
 
 Install with `npm ci` (CI uses npm; there is a `package-lock.json`, no yarn lock).
