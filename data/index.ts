@@ -183,7 +183,6 @@ export const workExperience: WorkExperience[] = [
     id: 1,
     title: "Career Break",
     dates: "Dec 2025 – Present",
-    duration: "1 year 1 month",
     isCareerBreak: true,
     desc: "Family emergency, then professional development. Building docmind, an AI assistant for German official letters.",
     thumbnail: "/exp2.svg",
@@ -212,6 +211,7 @@ export const workExperience: WorkExperience[] = [
     id: 3,
     title: "Career development and full-stack upskilling",
     dates: "Jan 2024 – Aug 2025",
+    duration: "1 year 8 months",
     location: "Berlin, Germany",
     isCareerBreak: true,
     bullets: [
