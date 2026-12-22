@@ -204,7 +204,7 @@ export const workExperience: WorkExperience[] = [
       "Improved application logging so production issues could be traced and fixed faster",
       "Role ended when the company's funding application covering the position was not approved",
     ],
-    technologies: ["Next.js", "Zustand", "PostHog"],
+    technologies: ["Next.js", "Zustand", "PostHog", "Python"],
     thumbnail: "/exp3.svg",
   },
   {
