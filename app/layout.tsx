@@ -7,7 +7,7 @@ import { siteUrl } from "@/data";
 const inter = Inter({ subsets: ["latin"] });
 
 const siteDescription =
-  "Senior Frontend Engineer with 5+ years in product teams, now building full-stack AI products.";
+  "Frontend / Full-Stack Engineer with 5+ years in product teams, now building docmind, an AI assistant for German letters.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

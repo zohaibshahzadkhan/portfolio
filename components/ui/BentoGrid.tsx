@@ -50,11 +50,11 @@ export const BentoGridItem = ({
   id?: number;
 }) => {
   const stackList: string[] = [
+    "TypeScript",
     "React",
     "Next.js",
     "Vue.js",
     "JavaScript",
-    "TypeScript",
     "REST APIs",
     "AWS",
   ];

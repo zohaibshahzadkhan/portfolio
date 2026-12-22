@@ -11,7 +11,7 @@ export const navItems = [
 export const gridItems = [
   {
     id: 1,
-    title: "5+ years in product teams across Berlin and the US",
+    title: "5+ years in product teams across Munich and Berlin",
     description: "",
     className: "lg:col-span-3 md:col-span-6 md:row-span-4 lg:min-h-[60vh]",
     imgClassName: "w-full h-full",
@@ -78,8 +78,7 @@ export const projects: {
     id: 1,
     title: "docmind",
     anchor: "docmind",
-    // Placeholder: replace with the real repo URL when it exists.
-    link: "https://github.com/zohaibshahzadkhan/docmind",
+    // Add the repo link when it is public.
     des: "An AI assistant that helps internationals in Germany understand and answer official letters and contracts.",
     details:
       "docmind helps internationals in Germany make sense of German letters from the Finanzamt, landlords, health insurers (Krankenkasse) and employers. Upload a letter and docmind pulls out who sent it, what they want and the deadline (Frist). You can ask questions and get answers that cite the exact passage, and it drafts a German reply that you approve before anything is sent. 🚧 In active development, building in public.",
@@ -190,25 +189,36 @@ export const workExperience: WorkExperience[] = [
   },
   {
     id: 2,
-    title: "Founding Full-Stack Engineer",
+    title: "Founding Full Stack Engineer",
     company: "Thea Care",
     employment: "Full-time",
     dates: "Sep 2025 – Nov 2025",
     duration: "3 months",
     location: "Berlin, Germany",
     workplace: "Hybrid",
-    desc: "Founding engineer working closely with the CEO and CTO to shape the product vision in the skincare domain. Role ended when the company's funding application covering the position was not approved.",
-    technologies: ["Next.js", "Python", "AWS", "AWS CDK", "AWS Amplify", "PostHog"],
+    bullets: [
+      "Founding engineer on a Next.js skincare product, working directly with the CEO and CTO on product priorities",
+      "Stabilised the existing Next.js frontend, fixing bugs and broken flows that blocked users",
+      "Introduced structured state management with Zustand, replacing prop drilling and scattered local state so new features were simpler to add",
+      "Configured PostHog product analytics and error tracking, giving the founders their first data on user behaviour",
+      "Improved application logging so production issues could be traced and fixed faster",
+      "Role ended when the company's funding application covering the position was not approved",
+    ],
+    technologies: ["Next.js", "Zustand", "PostHog", "Python"],
     thumbnail: "/exp3.svg",
   },
   {
     id: 3,
-    title: "Career Break – Professional Development",
-    dates: "Feb 2024 – Aug 2024",
-    duration: "7 months",
+    title: "Career development and full-stack upskilling",
+    dates: "Jan 2024 – Aug 2025",
+    duration: "1 year 8 months",
     location: "Berlin, Germany",
     isCareerBreak: true,
-    desc: "Earned a Diploma in Full Stack Software Development (Advanced Front End) from Code Institute. Additionally, I expanded my expertise in AWS Cloud services, including IAM, RDS, CloudWatch, S3, VPC, and EC2.",
+    bullets: [
+      "Completed the Full Stack Software Development Diploma (Code Institute): Python, Django, Django REST Framework, PostgreSQL, React",
+      "Built SocialVibe (Code Institute capstone), a social app with a React frontend and Django REST API, with authentication, posts, comments and likes",
+      "Completed a 47-hour AWS Bootcamp (The Cloud Bootcamp) with guided labs on IAM, EC2, RDS, Elastic Beanstalk, DynamoDB, CloudFront and Terraform",
+    ],
     thumbnail: "/exp2.svg",
   },
   {
@@ -216,14 +226,15 @@ export const workExperience: WorkExperience[] = [
     title: "Edge Case Research",
     employment: "Full-time",
     dates: "Jun 2020 – Jan 2024",
-    location: "Berlin, Germany",
+    duration: "3 years 8 months",
+    location: "Munich, Germany",
     workplace: "Remote",
     timeline: [
       {
         title: "Software Engineer II",
         dates: "Mar 2022 – Jan 2024",
         duration: "1 year 11 months",
-        desc: "Developed user interfaces with Vue.js, Vuetify, and React, enhancing user experience. Worked with design and backend teams to translate concepts into functional solutions using HTML, CSS, and JavaScript (ES6). Optimized performance and resolved technical challenges to boost user satisfaction.",
+        desc: "Built and maintained the frontend of nLoop, a safety-case management platform used by autonomous-driving and EV teams, integrating RESTful APIs with backend teams for reliable data flow. Improved frontend performance and accessibility across the application.",
       },
       {
         title: "Software Engineer",
@@ -240,9 +251,13 @@ export const workExperience: WorkExperience[] = [
     employment: "Full-time",
     dates: "Sep 2018 – Jun 2020",
     duration: "1 year 10 months",
-    location: "Berlin, Germany",
+    location: "Munich, Germany",
     workplace: "Remote",
-    desc: "Led the frontend of TerraLabel, a React application, across design, implementation and testing. Worked closely with design teams to integrate UI/UX elements, boosting user engagement and satisfaction. Ensured component reliability through thorough testing.",
+    bullets: [
+      "Led frontend development of TerraLabel in React, delivering reusable, high-quality UI components",
+      "Introduced unit testing with Jest and kept code quality consistent",
+      "Designed responsive, user-friendly interfaces with cross-functional teammates",
+    ],
     thumbnail: "/exp4.svg",
   },
   {
