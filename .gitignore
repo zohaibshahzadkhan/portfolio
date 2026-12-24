@@ -39,5 +39,6 @@ next-env.d.ts
 .env.sentry-build-plugin
 
 # Local planning docs (not for the repo)
-docs/
+docs/*
+!docs/adr/
 .claude/settings.local.json
